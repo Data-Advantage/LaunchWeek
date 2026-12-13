@@ -47,16 +47,19 @@ The minimum viable waitlist is one form, one list, and one email tool. Don't ove
 |---|---|---|
 | **Tally** or **Typeform** | Embedded signup form, progressive profiling | Yes |
 | **Beehiiv** | List management + drip emails + double opt-in | Yes (2,500 subs) |
-| **Resend** + **Loops** | If you want to send transactional + lifecycle emails from your own backend | Yes (3K/mo Resend) |
+| **Cloudflare Email Sending** | Transactional confirmations (signup, receipts) sent from your own backend | Check Cloudflare's current pricing |
+| **Loops** | Lifecycle and marketing emails, if your list tool doesn't cover them | Check Loops' current pricing |
 | **Waitlister / GetWaitlist / Prefinery** | Done-for-you landing page with referral mechanics | Free up to ~100 subs |
 | **Senja** | Collect testimonials from beta users to embed on the page | Paid |
 
-The recommended stack for an autonomous-AI company in 2026:
+A simple waitlist stack:
 
-1. **Beehiiv** for list + emails (newsletter-native, double opt-in built in, free to 2,500 subs)
+1. **Beehiiv** for the list and emails (newsletter-native, double opt-in built in)
 2. **Tally** for the form, embedded on the landing page
-3. **Resend** for transactional confirmations from your app
+3. **Cloudflare Email Sending** for transactional confirmations from your app
 4. Optional: **GetWaitlist** if you want gamified referrals without writing them yourself
+
+Cloudflare Email Sending is for transactional mail only. Send newsletters and bulk mail from a marketing tool like Beehiiv. For reference, the stack Data Advantage builds its own apps on is Cloudflare (Workers, DNS, R2, Email Sending), Convex, Clerk and Stripe.
 
 If you can run the same email list for both pre-launch waitlist and post-launch newsletter, do that. One list, two phases.
 

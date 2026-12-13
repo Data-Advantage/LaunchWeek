@@ -1,0 +1,461 @@
+{
+  "project": "launchweek",
+  "types": [
+    "site"
+  ],
+  "repos": [
+    "Data-Advantage/LaunchWeek"
+  ],
+  "domains": [
+    "launchweek.ai"
+  ],
+  "standard_version": "1.4.0",
+  "audited_at": "2026-12-13",
+  "round": 1,
+  "meets_standard": false,
+  "summary": {
+    "P0": {
+      "pass": 3,
+      "fail": 1,
+      "unknown": 1
+    },
+    "P1": {
+      "pass": 8,
+      "fail": 23,
+      "unknown": 16
+    },
+    "P2": {
+      "pass": 1,
+      "fail": 8,
+      "unknown": 14
+    }
+  },
+  "results": {
+    "WRK-01": {
+      "result": "pass",
+      "evidence": "No commit message in the full history (238 commits, 2026-03-06 to 2026-09-14) hands Michael a deploy step; merge to main deploys via Vercel git integration (main commit 540a6e7 status: Vercel success).",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-02": {
+      "result": "pass",
+      "evidence": "gh api repos/Data-Advantage/LaunchWeek/pulls?state=open returned no open PRs (2026-12-13).",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-03": {
+      "result": "unknown",
+      "evidence": "Task lists and reports for LaunchWeek live in Paperclip/Duet, not the repo. Settle by reading the project's recent task reports.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-04": {
+      "result": "unknown",
+      "evidence": "Open questions live outside the repo (Paperclip board, e.g. DAT-2237/DAT-2267 named in PRODUCT.md). Settle by reviewing the open board items.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-05": {
+      "result": "unknown",
+      "evidence": "Not checkable from the repo; seed stageStatusReason fields cite checks with dates (e.g. 'Verified 2026-09-14'), but reports are elsewhere.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-06": {
+      "result": "unknown",
+      "evidence": "Agent reports are not in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-07": {
+      "result": "unknown",
+      "evidence": "No status report in the repo to compare with GitHub and sessions.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-08": {
+      "result": "unknown",
+      "evidence": "Not checkable from the repo alone.",
+      "checked_at": "2026-12-13"
+    },
+    "WRK-09": {
+      "result": "unknown",
+      "evidence": "Closed tasks live in Paperclip/Duet. Settle by listing tasks closed in the last 30 days.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-01": {
+      "result": "fail",
+      "evidence": "No docs/brand.md or brand guide in the repo; theme is tailwind.config.ts brand (orange) + Lexend/Inter in app/layout.tsx with nothing to compare against.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-02": {
+      "result": "pass",
+      "evidence": "No prices render on any live page (home, templates, pipeline). Only hard-coded price was a fake 'Pro plan ($7/month)' in unused components/faq.tsx (not rendered).",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-03": {
+      "result": "unknown",
+      "evidence": "Commit history has no PR descriptions to show design canvases; settle by checking the PRs that added /pipeline, /gallery and /framework.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-04": {
+      "result": "pass",
+      "evidence": "Largest file in public/ is 7.3 KB (logo.svg); no raster image over 300 KB in the repo. Lighthouse image audits not run (PageSpeed quota exceeded).",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-05": {
+      "result": "unknown",
+      "evidence": "PageSpeed Insights API returned 429 (daily quota exceeded) on 2026-12-13. Settle with Lighthouse mobile on /, /position, /pipeline, /templates.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-06": {
+      "result": "unknown",
+      "evidence": "PageSpeed/axe not run (quota). Settle with Lighthouse accessibility on key pages.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-07": {
+      "result": "unknown",
+      "evidence": "No 375 px browser check run. Settle with Playwright at 375 px on /, a guide page and /templates.",
+      "checked_at": "2026-12-13"
+    },
+    "PRD-09": {
+      "result": "fail",
+      "evidence": "No Claude Design System artifact for LaunchWeek is linked from the repo (no AGENTS.md, no docs/brand.md).",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-01": {
+      "result": "fail",
+      "evidence": "No wrangler config; Next.js 16 on Vercel (package.json next 16.2.6, DNS www CNAME to vercel-dns-016.com, apex A 216.150.1.1). Migration to Cloudflare Workers in progress in a separate task; no decision record yet.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-02": {
+      "result": "fail",
+      "evidence": "Live on Vercel: Cloudflare DNS shows www.launchweek.ai CNAME 0bae979f7ac117a9.vercel-dns-016.com (DNS only) and apex A 216.150.1.1; app/layout.tsx imports @vercel/analytics; no dated migration plan in docs/decisions/. Migration in progress elsewhere.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-03": {
+      "result": "fail",
+      "evidence": "No .nvmrc, engines or packageManager in package.json; tailwindcss ^3.4.17 is a major behind Tailwind 4; next-themes pinned to 'latest'; no stack-versions section in an agent file (none exists). pnpm-lock.yaml present; next 16 and react 19 are current.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-04": {
+      "result": "fail",
+      "evidence": "No astro.config.*; site is Next.js; no decision record.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-06": {
+      "result": "fail",
+      "evidence": "No .github/workflows (no CI typecheck, lint or tests); next.config.mjs sets typescript.ignoreBuildErrors: true. Only check on main is the Vercel build (success).",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-07": {
+      "result": "fail",
+      "evidence": "content/users/dataadvantage.json (pipeline seed) has no validation script or CI step; seed holds expired revisitAt dates (2026-06-15, 2026-06-20, 2026-09-01).",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-08": {
+      "result": "n/a",
+      "evidence": "No rebrand or move of this product in scope.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-10": {
+      "result": "pass",
+      "evidence": "gh api branches lists 1 branch (main); no stale branches.",
+      "checked_at": "2026-12-13"
+    },
+    "ENG-11": {
+      "result": "n/a",
+      "evidence": "The site sends no email (no mail code or binding; grep for resend finds only guide text).",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-01": {
+      "result": "pass",
+      "evidence": "git log -p over full history (238 commits, unshallowed) finds only a placeholder 'STRIPE_SECRET_KEY=sk_test_...' in docs; .env* is git-ignored; no .env files tracked. GitHub secret scanning status not visible to this session.",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-03": {
+      "result": "fail",
+      "evidence": "No token list in docs (no docs/operations.md); the site relies on an ANTHROPIC_API_KEY env var with no record of its scope or owner.",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-04": {
+      "result": "unknown",
+      "evidence": "gh api orgs/Data-Advantage is blocked for this session (repo-scoped). Settle by checking org two_factor_requirement_enabled and Vercel/Cloudflare account security pages.",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-05": {
+      "result": "fail",
+      "evidence": "No dependabot.yml or renovate.json; no CI audit step.",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-07": {
+      "result": "n/a",
+      "evidence": "No teardown work in this repo's history.",
+      "checked_at": "2026-12-13"
+    },
+    "SEC-08": {
+      "result": "fail",
+      "evidence": "Public POST /api/customize calls Claude on Data Advantage's key with only an in-memory per-instance limiter (app/api/customize/route.ts:15-27); no Turnstile, no platform rate limit.",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-01": {
+      "result": "pass",
+      "evidence": "Vercel git integration: merge to main deploys production (main 540a6e7 status 'Vercel success').",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-02": {
+      "result": "pass",
+      "evidence": "Vercel git integration builds a preview for every PR.",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-03": {
+      "result": "fail",
+      "evidence": "No rollback workflow or documented rollback command in the repo (Vercel instant rollback exists but is undocumented here).",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-05": {
+      "result": "unknown",
+      "evidence": "gh api branches/main/protection returned 403 for this session. Settle with repo admin access or the GitHub UI.",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-06": {
+      "result": "n/a",
+      "evidence": "No GitHub Actions workflows exist, so no CI cost to tune.",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-07": {
+      "result": "fail",
+      "evidence": "No post-deploy smoke step (no workflows; Vercel deploy only).",
+      "checked_at": "2026-12-13"
+    },
+    "DEP-08": {
+      "result": "pass",
+      "evidence": "Cloudflare zone launchweek.ai: www CNAME to Vercel serves the site (WebFetch 200); apex A 216.150.1.1 redirects to www via next.config.mjs; other records are TXT/_domainconnect, not served hosts.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-01": {
+      "result": "unknown",
+      "evidence": "A google-site-verification TXT record exists on launchweek.ai (Cloudflare DNS), so GSC is likely verified; Ahrefs project list and digest coverage not visible. Settle in GSC and Ahrefs.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-02": {
+      "result": "pass",
+      "evidence": "robots.txt live: 'User-Agent: * Allow: /' with sitemap; Cloudflare bot_management: fight_mode false, AI bot and crawler protection disabled; records are DNS only. Ahrefs crawl status not checked.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-03": {
+      "result": "fail",
+      "evidence": "Live /llms.txt links to /positioning, /distribution, /pricing, /landing-pages, /growth, which return 404 (WebFetch /positioning: client error); playbook digest evidence lists 517 broken links for launchweek; README linked a non-existent content/0-research.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-04": {
+      "result": "pass",
+      "evidence": "WebFetch of / and /position/pricing-strategy returns the h1 and body text in the HTML (statically generated pages).",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-05": {
+      "result": "fail",
+      "evidence": "No application/ld+json on the home page or guide pages (WebFetch of / and /position/pricing-strategy); playbook digest: 210 launchweek pages missing markup.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-06": {
+      "result": "fail",
+      "evidence": "Apex redirects to www (next.config.mjs redirect, permanent) and home has a canonical, but guide pages have no canonical tag and inherit og:url of the home page (WebFetch /position/pricing-strategy).",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-07": {
+      "result": "fail",
+      "evidence": "Live sitemap.xml has 223 URLs but omits /pipeline, /gallery, /framework, /u/dataadvantage and all 19 project pages. Ahrefs orphan report not checked.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-08": {
+      "result": "fail",
+      "evidence": "/llms.txt returns 200 but its section links are wrong (404s) and its counts are stale ('33+ guides' vs 204 in content/); no Ask AI links.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-10": {
+      "result": "fail",
+      "evidence": "Live home: 'paying customers in one week', 'a running company by Day 5' (meta description), '33 Guides' (content/ has 204 guides), 'keeps executing while you sleep'; seed metrics shown on /gallery include unsourced values ('Paying users: Growing', 'Active decks: Growing', 'Recipes: 185+', 'Models tracked: 100+').",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-11": {
+      "result": "fail",
+      "evidence": "Only beacon is Vercel Web Analytics (@vercel/analytics in app/layout.tsx), not Data Advantage-owned Cloudflare analytics; no conversion events documented.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-12": {
+      "result": "fail",
+      "evidence": "No docs/launch.md or linked promotion plan for LaunchWeek itself.",
+      "checked_at": "2026-12-13"
+    },
+    "SEO-13": {
+      "result": "fail",
+      "evidence": "No docs/brandscript.md or docs/icp.md; live headline 'Ship your SaaS in public. Watch AI agents do the same.' with three competing buttons.",
+      "checked_at": "2026-12-13"
+    },
+    "BIL-05": {
+      "result": "n/a",
+      "evidence": "No ads on the site.",
+      "checked_at": "2026-12-13"
+    },
+    "BIL-06": {
+      "result": "n/a",
+      "evidence": "No affiliate links found (grep for affiliate/ref params in app and content finds only UTM examples in guide text).",
+      "checked_at": "2026-12-13"
+    },
+    "OBS-01": {
+      "result": "unknown",
+      "evidence": "Vercel hosting; no error alert or digest recorded in the repo. Settle in Vercel observability or after the Cloudflare move (observability in wrangler config).",
+      "checked_at": "2026-12-13"
+    },
+    "OBS-02": {
+      "result": "fail",
+      "evidence": "No uptime monitor listed (no docs/operations.md).",
+      "checked_at": "2026-12-13"
+    },
+    "OBS-03": {
+      "result": "fail",
+      "evidence": "No cost register in the repo (Vercel hosting, Anthropic API use for /api/customize, domain renewal).",
+      "checked_at": "2026-12-13"
+    },
+    "OBS-04": {
+      "result": "unknown",
+      "evidence": "Needs the cost register and Vercel/Anthropic usage to judge idle spend.",
+      "checked_at": "2026-12-13"
+    },
+    "OBS-05": {
+      "result": "n/a",
+      "evidence": "No cost or savings claims in this repo's history.",
+      "checked_at": "2026-12-13"
+    },
+    "DOC-01": {
+      "result": "fail",
+      "evidence": "No AGENTS.md or CLAUDE.md in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "DOC-02": {
+      "result": "fail",
+      "evidence": "README says '33 action-oriented guides' (content/ has 204), links content/0-research (doesn't exist), has no local setup and no 'what lives elsewhere'.",
+      "checked_at": "2026-12-13"
+    },
+    "DOC-03": {
+      "result": "fail",
+      "evidence": "No docs/decisions/; PRODUCT.md 'Key Decisions' records the Next.js/no-Convex choice but there is no record for staying on Vercel/Next instead of Cloudflare/Astro.",
+      "checked_at": "2026-12-13"
+    },
+    "DOC-04": {
+      "result": "fail",
+      "evidence": "No docs/operations.md.",
+      "checked_at": "2026-12-13"
+    },
+    "DOC-06": {
+      "result": "unknown",
+      "evidence": "docs/launchweek-v2-plan.md exists, but whether v2 work is still open (seed says Stage 7 'held for board review', revisit 2026-06-15) is not clear from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "LEG-01": {
+      "result": "fail",
+      "evidence": "Live /policy, /terms and /privacy all fail with a client error (404) via WebFetch on 2026-12-13; footer has no legal links.",
+      "checked_at": "2026-12-13"
+    },
+    "LEG-02": {
+      "result": "pass",
+      "evidence": "Only third-party script is Vercel Web Analytics, which sets no cookies; no ad or tracking scripts in the code. Not loaded from an EU region.",
+      "checked_at": "2026-12-13"
+    },
+    "LEG-03": {
+      "result": "n/a",
+      "evidence": "No health data.",
+      "checked_at": "2026-12-13"
+    },
+    "LEG-04": {
+      "result": "n/a",
+      "evidence": "The domain sends no email; _dmarc.launchweek.ai has p=reject (Cloudflare DNS).",
+      "checked_at": "2026-12-13"
+    },
+    "AIX-02": {
+      "result": "fail",
+      "evidence": "Design skills are present in .agents/skills/ and .claude/skills/, but no agent file links the playbook.",
+      "checked_at": "2026-12-13"
+    },
+    "AIX-04": {
+      "result": "unknown",
+      "evidence": "The seed-refresh routines (gallery-refresh, pipeline-sweep per PRODUCT.md) run outside the repo; no runbook here to check for stop points.",
+      "checked_at": "2026-12-13"
+    },
+    "AIX-05": {
+      "result": "fail",
+      "evidence": "The weekly gallery refresh (recurring 'refresh gallery proof metadata' commits) has no matching skill in .agents/skills/.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-01": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-02": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-03": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-04": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-05": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-06": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-07": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-08": {
+      "result": "fail",
+      "evidence": "No AGENTS.md or CLAUDE.md, so no working agreement is carried or linked for agents in this repo.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-09": {
+      "result": "n/a",
+      "evidence": "No deploy workflows; deploys run through Vercel git integration with no repo secrets.",
+      "checked_at": "2026-12-13"
+    },
+    "CLD-10": {
+      "result": "unknown",
+      "evidence": "About Michael's chats and sessions; not checkable from the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "TLK-01": {
+      "result": "unknown",
+      "evidence": "Agent messages to Michael are not in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "TLK-02": {
+      "result": "unknown",
+      "evidence": "Agent messages to Michael are not in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "TLK-03": {
+      "result": "unknown",
+      "evidence": "Agent messages to Michael are not in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "TLK-04": {
+      "result": "unknown",
+      "evidence": "Agent messages to Michael are not in the repo.",
+      "checked_at": "2026-12-13"
+    },
+    "TLK-05": {
+      "result": "unknown",
+      "evidence": "Agent messages to Michael are not in the repo.",
+      "checked_at": "2026-12-13"
+    }
+  },
+  "waivers": {}
+}

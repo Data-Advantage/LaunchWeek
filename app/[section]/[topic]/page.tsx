@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTopicPage, getSectionTopics, SECTIONS } from "@/lib/markdown";
 import MarkdownContent from "@/components/MarkdownContent";
+import { getLastModified } from "@/lib/content-dates";
+import { SITE_URL } from "@/lib/site-stats";
 
 export async function generateStaticParams() {
   const params: { section: string; topic: string }[] = [];
@@ -22,7 +24,19 @@ export async function generateMetadata({
   const { section, topic } = await params;
   const data = await getTopicPage(section, topic);
   if (!data) return {};
-  return { title: `${data.title} — LaunchWeek.ai` };
+  const url = `/${section}/${topic}`;
+  return {
+    title: `${data.title} | LaunchWeek.ai`,
+    description: data.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: data.title,
+      description: data.description,
+      url,
+      siteName: "LaunchWeek.ai",
+      type: "article",
+    },
+  };
 }
 
 export default async function TopicPage({
@@ -41,8 +55,28 @@ export default async function TopicPage({
   const nextTopic =
     currentIdx < allTopics.length - 1 ? allTopics[currentIdx + 1] : null;
 
+  // Article structured data (playbook SEO-05). dateModified is the file's last
+  // commit date when git history is available at build time, otherwise omitted.
+  const dateModified = data.sourcePath ? getLastModified(data.sourcePath) : undefined;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: data.title,
+    ...(data.description ? { description: data.description } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    mainEntityOfPage: `${SITE_URL}/${section}/${topic}`,
+    url: `${SITE_URL}/${section}/${topic}`,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    author: { "@type": "Organization", name: "Data Advantage", url: "https://www.buildadataadvantage.com" },
+    publisher: { "@id": "https://www.buildadataadvantage.com/#organization" },
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-6 lg:px-8 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       {/* Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-sm">
         <Link

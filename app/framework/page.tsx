@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { getFrameworkDoc } from "@/lib/launchweek-data";
+import { getUserCounts } from "@/lib/site-stats";
 import { LaunchWeekSubnav, StageBadge } from "@/components/launchweek-ui";
 
 export const metadata = {
   title: "The LaunchWeek Framework — 9 stages from idea to launched SaaS",
   description:
-    "The 9-stage pipeline used by Data Advantage's AI agent company to ship real SaaS. Canonical stage definitions, owners, and variants.",
+    "The stage-by-stage pipeline Data Advantage uses to take a product from idea to launch, with owners and variants for each stage.",
 };
 
 export default function FrameworkPage() {
   const doc = getFrameworkDoc();
+  const da = getUserCounts("dataadvantage");
   return (
     <>
       <LaunchWeekSubnav />
@@ -74,8 +76,8 @@ export default function FrameworkPage() {
             See the framework run on real products.
           </p>
           <p className="mt-3 text-sm text-slate-400 text-pretty">
-            Data Advantage runs every one of its 19 products through this pipeline. Live status for each project is
-            published publicly.
+            Data Advantage publishes the stage of {da.projects} of its own products on this pipeline, {da.launched} of
+            them at the launch stage.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

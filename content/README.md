@@ -1,48 +1,26 @@
-# LaunchWeek.ai Content
+# LaunchWeek.ai content
 
-**Launch Your SaaS in 5 Days.** The go-to-market companion to [VibeWeek.ai](https://vibeweek.ai).
+The guides and templates behind [launchweek.ai](https://www.launchweek.ai). Each folder is one day of the playbook, and each `.md` file in it (other than `README.md`) is one guide. The site counts guides from these folders at build time, so don't write guide counts into copy.
 
-> **VibeWeek = Build. LaunchWeek = Launch.**
+VibeReference helps you choose the workflow and tools ([vibereference.com](https://www.vibereference.com)). VibeWeek helps you build your product in 5 days ([vibeweek.ai](https://www.vibeweek.ai)). LaunchWeek helps you launch it and keep it running.
 
----
+| Day | Theme | Folder |
+|-----|-------|--------|
+| [Day 1: Position](1-position/README.md) | Who it's for, pricing, what you say | `1-position/` |
+| [Day 2: Content](2-content/README.md) | SEO, blog posts, social calendar, email, AEO | `2-content/` |
+| [Day 3: Distribute](3-distribute/README.md) | Channels, communities, outreach, partnerships | `3-distribute/` |
+| [Day 4: Convert](4-convert/README.md) | Analytics, onboarding, pricing page, payments, churn | `4-convert/` |
+| [Day 5: Launch](5-launch/README.md) | Launch checklist, launch channels, post-launch routine | `5-launch/` |
 
-## The 5-Day Playbook
+Other content:
 
-| Day | Theme | What You Build |
-|-----|-------|----------------|
-| [Day 1: Position](1-position/README.md) | Nail your story | Value prop, pricing, landing page copy |
-| [Day 2: Content](2-content/README.md) | Build your content engine | SEO strategy, 5 blog posts, social calendar, email sequences, AEO/GEO |
-| [Day 3: Distribute](3-distribute/README.md) | Get in front of your ICP | Social profiles, community presence, cold outreach, partnerships, GitHub |
-| [Day 4: Convert](4-convert/README.md) | Turn visitors into customers | Analytics, A/B testing, onboarding, pricing page, Stripe, churn |
-| [Day 5: Launch](5-launch/README.md) | Execute a coordinated launch | Launch checklist, community launch, HN, press, announcements, retrospective |
+- `templates/`: the five agent templates (COMPANY, MARKETING, CONTENT, OUTREACH, SUPPORT).
+- `users/`: the public pipeline seed. `dataadvantage.json` is Data Advantage's own product pipeline.
 
-> **New to AI tools or want foundational knowledge first?** Start with [VibeReference.com](https://vibereference.com) — a reference library covering market research, positioning, ICP, competitive analysis, and more.
+## Writing rules
 
-## 26 Guides. All Free.
+- Start from `docs/icp.md` and `docs/brandscript.md`.
+- No unsourced statistics, rankings or customer claims. Link the source or cut the number.
+- Guides mention tools by job. When a guide names the stack Data Advantage uses, it is Cloudflare (Workers, DNS, R2, Email Sending), Convex, Clerk, Stripe, Astro for content sites and Claude Code.
 
-Every guide is:
-- **Action-oriented** — prompts, templates, and checklists you can use today
-- **AI-accelerated** — specific prompts for Claude, Perplexity, and FastWrite
-- **Founder-to-founder** — direct, no fluff, written for people who are building
-
-## Built by [Data Advantage](https://launchweek.ai)
-
-LaunchWeek is a product of [Data Advantage](https://dataadvantage.ai) — a portfolio of AI tools for founders.
-
-Featured tools across these guides:
-- **[FastWrite.ai](https://fastwrite.ai)** — AI content marketing pipeline (SEO + social + AEO)
-- **[LLMReference.com](https://llmreference.com)** — Compare every AI model
-- **[MetricGen.ai](https://metricgen.ai)** — SaaS KPIs and revenue modeling
-- **[Pixola.ai](https://pixola.ai)** — Image generation for marketing assets
-- **[DeckChat.ai](https://deckchat.ai)** — AI-powered slide generation
-- **[STORYD.ai](https://storyd.ai)** — Data-driven presentations
-
-## The Sister Site
-
-Built your product with AI tools? **[VibeWeek.ai](https://vibeweek.ai)** is the build-side companion — 145+ guides for shipping a SaaS in 5 days using AI coding tools like Cursor, Claude, and v0.
-
-LaunchWeek is what comes next.
-
----
-
-*Open source. Fork it, adapt it, contribute to it.*
+Made by [Data Advantage](https://www.buildadataadvantage.com).

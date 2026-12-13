@@ -1,53 +1,52 @@
-# LaunchWeek.ai — Launch Your SaaS in 5 Days
+# LaunchWeek.ai
 
-**The go-to-market companion to [VibeWeek.ai](https://vibeweek.ai).**
+Launch your product and keep it running. A free 5-day go-to-market playbook, plus agent templates that keep marketing going after launch day.
 
-> **VibeWeek = Build. LaunchWeek = Launch.**
+- Live site: https://www.launchweek.ai
+- Made by Data Advantage LLC ([buildadataadvantage.com](https://www.buildadataadvantage.com))
 
-Live site: **[launchweek.ai](https://launchweek.ai)**
+## Who it's for
 
----
+Founders who have built a product (often with AI coding tools) and now need customers, and founders who want AI agents to keep their marketing running after launch. See [`docs/icp.md`](docs/icp.md).
 
-## What Is LaunchWeek?
+## The three sites
 
-LaunchWeek is a free, open-source playbook for indie founders who have built a product and now need to launch it. 33 action-oriented guides covering the complete GTM journey — from market research to public launch — in 5 days.
+| Site | Job |
+|---|---|
+| [VibeReference](https://www.vibereference.com) | Choose the workflow and tools |
+| [VibeWeek](https://www.vibeweek.ai) | Build your product in 5 days |
+| **LaunchWeek** (this repo) | Launch it and keep it running |
 
-## The 5-Day Playbook
+## What's here
 
-| Day | Theme | What You Build |
-|-----|-------|----------------|
-| [Day 0: Research](content/0-research/README.md) | Understand your market | Market brief, competitive matrix, ICP, positioning, demand validation |
-| [Day 1: Position](content/1-position/README.md) | Nail your story | Value prop, pricing, landing page copy, brand voice, pitch deck |
-| [Day 2: Content](content/2-content/README.md) | Build your content engine | SEO strategy, 5 blog posts, social calendar, email sequences, AEO/GEO |
-| [Day 3: Distribute](content/3-distribute/README.md) | Get in front of your ICP | Social profiles, community presence, cold outreach, partnerships, GitHub |
-| [Day 4: Convert](content/4-convert/README.md) | Turn visitors into customers | Analytics, A/B testing, onboarding, pricing page, Stripe, churn |
-| [Day 5: Launch](content/5-launch/README.md) | Execute a coordinated launch | Launch checklist, community launch, HN, press, announcements, retrospective |
+- `content/1-position` to `content/5-launch`: the guides, one folder per day. The site counts them at build time.
+- `content/templates/`: the five agent templates (COMPANY, MARKETING, CONTENT, OUTREACH, SUPPORT). `/templates` can draft them with Claude.
+- `content/users/*.json`: the public pipeline seed (`/pipeline`, `/gallery`, `/u/[slug]`, `/api/v1/*`). `dataadvantage.json` is Data Advantage's own products.
+- `app/`: the Next.js site. `/policy` and `/terms` are the legal pages. `/llms.txt` is built from the content.
+- `docs/`: ICPs, brandscript, brand guide and older planning docs.
+- `excellence/`: the latest audit against the Data Advantage playbook and the task list that follows from it.
 
-## 33 Guides. All Free.
+## What lives elsewhere
 
-Every guide is:
-- **Action-oriented** — prompts, templates, and checklists you can use today
-- **AI-accelerated** — specific prompts for Claude, Perplexity, and FastWrite
-- **Founder-to-founder** — direct, no fluff, written for people who are building
+- The VibeReference and VibeWeek sites: `Data-Advantage/VibeReference` and `Data-Advantage/VibeWeek`.
+- The standard this repo is held to: [Data-Advantage/playbook](https://github.com/Data-Advantage/playbook).
+- Hosting: Vercel today (team `dataadvantage`), with DNS on Cloudflare. A move to Cloudflare Workers is in progress and is handled outside this content work.
 
-## Featured Tools
+## The stack Data Advantage uses
 
-Guides across this playbook reference tools from the [Data Advantage](https://www.buildadataadvantage.com) portfolio:
+New Data Advantage products build on Cloudflare (Workers with static assets, DNS, R2, Email Sending), Convex for data and server functions, Clerk for sign-in, Stripe for billing, Astro for content and marketing sites, and Claude Code as the AI coding agent. This site is still Next.js 16 on Vercel while it moves.
 
-- **[FastWrite.ai](https://fastwrite.ai)** — AI content marketing pipeline (SEO + social + AEO)
-- **[LLMReference.com](https://llmreference.com)** — Compare every AI model by price, speed, and benchmarks
-- **[MetricGen.ai](https://metricgen.ai)** — SaaS KPIs and revenue modeling
-- **[Pixola.ai](https://pixola.ai)** — Image generation for marketing assets
-- **[DeckChat.ai](https://deckchat.ai)** — AI-powered slide generation
+## Run it locally
 
-## The Sister Site
+```bash
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm build
+pnpm lint
+```
 
-Built your product with AI tools? **[VibeWeek.ai](https://vibeweek.ai)** is the build-side companion — 145+ guides for shipping a SaaS in 5 days using Cursor, Claude, and v0.
+`ANTHROPIC_API_KEY` is needed only for the template drafting tool (`/api/customize`).
 
-LaunchWeek is what comes next.
+## Contributing
 
----
-
-Open source. Fork it, adapt it, contribute to it.
-
-Built by [Data Advantage](https://www.buildadataadvantage.com).
+Read [`AGENTS.md`](AGENTS.md) first. Copy starts from the ICPs and brandscript, and every claim needs a source.

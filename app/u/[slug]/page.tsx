@@ -130,13 +130,21 @@ export default async function UserPage({ params }: { params: Promise<{ slug: str
 
         <div className="mt-16 rounded-xl bg-slate-900 p-6 text-sm text-slate-300 shadow-sm">
           <p>
-            Want your own directory page like this?{" "}
+            Directory pages for other founders are not open yet. Until then, the{" "}
             <Link
-              href="/"
+              href="/framework"
               className="inline-flex min-h-11 items-center font-semibold text-brand-300 hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
-              Join the waitlist
-            </Link>
+              framework
+            </Link>{" "}
+            and the{" "}
+            <Link
+              href="/templates"
+              className="inline-flex min-h-11 items-center font-semibold text-brand-300 hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            >
+              agent templates
+            </Link>{" "}
+            let you run the same process on your own products.
           </p>
         </div>
       </section>
