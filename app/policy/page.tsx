@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy policy | LaunchWeek.ai",
   description: "What LaunchWeek collects, why, who sees it and how to reach us. In plain words.",
   alternates: { canonical: "/policy" },
+  openGraph: { title: "Privacy policy | LaunchWeek.ai", url: "/policy", siteName: "LaunchWeek.ai", type: "website" },
 };
 
 export default function PolicyPage() {
@@ -35,7 +36,8 @@ export default function PolicyPage() {
           requests, such as your IP address, the page and the time. These help keep the site working and safe.
         </li>
         <li>
-          <strong>What you type in the template tool.</strong> On the template pages you can fill in a form and
+          <strong>What you type in the template tool.</strong>{" "}
+          On the template pages you can fill in a form and
           ask for a draft. We send what you typed to Anthropic, the maker of Claude, so it can write the draft. We
           don&apos;t save that text on our servers. Your draft is saved only in your own browser, so you can come
           back to it. To stop spam, we keep your IP address in memory for up to one hour to limit how many drafts

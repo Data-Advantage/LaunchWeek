@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Terms of use | LaunchWeek.ai",
   description: "The simple rules for using LaunchWeek. In plain words.",
   alternates: { canonical: "/terms" },
+  openGraph: { title: "Terms of use | LaunchWeek.ai", url: "/terms", siteName: "LaunchWeek.ai", type: "website" },
 };
 
 export default function TermsPage() {
