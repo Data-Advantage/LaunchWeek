@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next'
 import { SECTIONS, getSectionTopics } from '@/lib/markdown'
 import { TEMPLATES } from '@/lib/templates'
 
+export const dynamic = 'force-static'
+
 const BASE_URL = 'https://www.launchweek.ai'
 
 export default function sitemap(): MetadataRoute.Sitemap {
