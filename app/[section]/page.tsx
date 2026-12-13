@@ -15,7 +15,11 @@ export async function generateMetadata({
   const { section } = await params;
   const data = await getSectionPage(section);
   if (!data) return {};
-  return { title: `${data.title} — LaunchWeek.ai` };
+  return {
+    title: `${data.title} | LaunchWeek.ai`,
+    alternates: { canonical: `/${section}` },
+    openGraph: { title: data.title, url: `/${section}`, siteName: "LaunchWeek.ai", type: "website" },
+  };
 }
 
 export default async function SectionPage({

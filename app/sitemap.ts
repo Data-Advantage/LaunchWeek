@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { SECTIONS, getSectionTopics } from '@/lib/markdown'
 import { TEMPLATES } from '@/lib/templates'
+import { getAllProjects, getAllUsers } from '@/lib/launchweek-data'
 
 const BASE_URL = 'https://www.launchweek.ai'
 
@@ -54,5 +55,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...homepage, ...sectionPages, ...topicPages, ...templateHub, ...templatePages]
+  const pipelinePages: MetadataRoute.Sitemap = ['/pipeline', '/gallery', '/framework'].map((p) => ({
+    url: `${BASE_URL}${p}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }))
+
+  const userPages: MetadataRoute.Sitemap = getAllUsers().map((u) => ({
+    url: `${BASE_URL}/u/${u.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+
+  const projectPages: MetadataRoute.Sitemap = getAllProjects().map((p) => ({
+    url: `${BASE_URL}/u/${p.userSlug}/${p.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  const legalPages: MetadataRoute.Sitemap = ['/policy', '/terms'].map((p) => ({
+    url: `${BASE_URL}${p}`,
+    lastModified: now,
+    changeFrequency: 'yearly' as const,
+    priority: 0.3,
+  }))
+
+  return [
+    ...homepage,
+    ...sectionPages,
+    ...topicPages,
+    ...templateHub,
+    ...templatePages,
+    ...pipelinePages,
+    ...userPages,
+    ...projectPages,
+    ...legalPages,
+  ]
 }

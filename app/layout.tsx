@@ -21,23 +21,47 @@ const SITE_URL = "https://www.launchweek.ai";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "LaunchWeek.ai — Build Your Agent Company in 5 Days",
+  title: "LaunchWeek.ai: Launch your product and keep it running",
   description:
-    "The free playbook that teaches founders to build an AI agent company — not just launch a product. 33 guides, 5 templates, and a running company by Day 5.",
+    "A free 5-day go-to-market playbook for founders with a product ready to ship, plus agent templates that keep marketing going after launch day.",
   openGraph: {
-    title: "LaunchWeek.ai — Build Your Agent Company in 5 Days",
+    title: "LaunchWeek.ai: Launch your product and keep it running",
     description:
-      "33 free guides + 5 agent templates. Launch your SaaS and build the AI team that keeps it running.",
+      "Free 5-day go-to-market playbook and agent templates for founders who built a product and now need customers.",
     url: SITE_URL,
     siteName: "LaunchWeek.ai",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "LaunchWeek.ai — Build Your Agent Company in 5 Days",
+    title: "LaunchWeek.ai: Launch your product and keep it running",
     description:
-      "The free playbook for solo founders. Launch your product AND build the agent company that runs it.",
+      "Free 5-day go-to-market playbook and agent templates for founders who built a product and now need customers.",
   },
+};
+
+// Organization and WebSite structured data (playbook SEO-05).
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.buildadataadvantage.com/#organization",
+      name: "Data Advantage",
+      legalName: "Data Advantage LLC",
+      url: "https://www.buildadataadvantage.com",
+      sameAs: ["https://github.com/Data-Advantage"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "LaunchWeek.ai",
+      url: SITE_URL,
+      description: "A free 5-day go-to-market playbook and agent templates to launch your product and keep it running.",
+      publisher: { "@id": "https://www.buildadataadvantage.com/#organization" },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -98,6 +122,10 @@ export default function RootLayout({
           </div>
         </header>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+        />
         <main>{children}</main>
 
         <footer className="mt-24 border-t border-slate-200/60 bg-white">
@@ -110,49 +138,42 @@ export default function RootLayout({
                 >
                   LaunchWeek<span className="text-brand-500">.ai</span>
                 </Link>
-                <p className="mt-1 text-sm text-slate-400">
-                  The GTM companion to{" "}
-                  <a
-                    href="https://vibeweek.ai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-brand-500 hover:text-brand-700 transition-colors"
-                  >
-                    VibeWeek.ai
-                  </a>
-                </p>
+                <p className="mt-1 text-sm text-slate-400">Launch it and keep it running.</p>
               </div>
 
-              <div className="flex items-center gap-6 text-sm text-slate-400">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-500">
                 <a
-                  href="https://vibeweek.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-slate-600 transition-colors"
+                  href="https://www.vibeweek.ai"
+                  className="hover:text-slate-700 transition-colors"
+                  title="Build your product in 5 days"
                 >
                   VibeWeek
                 </a>
                 <a
-                  href="https://vibereference.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-slate-600 transition-colors"
+                  href="https://www.vibereference.com"
+                  className="hover:text-slate-700 transition-colors"
+                  title="Choose the workflow and tools"
                 >
                   VibeReference
                 </a>
                 <a
                   href="https://www.buildadataadvantage.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-slate-600 transition-colors"
+                  className="hover:text-slate-700 transition-colors"
                 >
                   Data Advantage
                 </a>
+                <Link href="/policy" className="hover:text-slate-700 transition-colors">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="hover:text-slate-700 transition-colors">
+                  Terms
+                </Link>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-slate-100 pt-6 text-center text-xs text-slate-400">
-              Open source. Fork it, adapt it, contribute to it.
+            <div className="mt-8 border-t border-slate-100 pt-6 text-center text-xs text-slate-500">
+              VibeReference helps you choose the workflow and tools. VibeWeek helps you build your product in 5
+              days. LaunchWeek helps you launch it and keep it running. Made by Data Advantage LLC.
             </div>
           </div>
         </footer>

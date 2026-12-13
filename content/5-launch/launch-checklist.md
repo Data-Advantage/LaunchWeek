@@ -23,13 +23,13 @@ Coordinate the timing: get everything ready before you press publish anywhere. W
 - [ ] All CTAs on landing page point to the right destination
 - [ ] Error states show useful messages (not blank screens)
 - [ ] Mobile experience works on iOS and Android
-- [ ] Page load time under 3 seconds (test on Vercel)
+- [ ] Key pages pass Core Web Vitals on mobile (check with PageSpeed Insights: LCP under 2.5 s, INP under 200 ms, CLS under 0.1)
 - [ ] SSL certificate active
 - [ ] Custom domain live and working
 
 ### Analytics
 - [ ] PostHog tracking key events
-- [ ] Vercel Analytics installed
+- [ ] Privacy-friendly page analytics installed (Data Advantage uses Cloudflare Web Analytics)
 - [ ] Google Search Console verified
 - [ ] Sitemap submitted to GSC
 - [ ] UTM parameters on all external links

@@ -18,6 +18,26 @@ export const SECTIONS = [
 export interface PageData {
   title: string;
   contentHtml: string;
+  /** First plain paragraph after the title, for meta descriptions. */
+  description?: string;
+  /** Path of the source file relative to the repo root. */
+  sourcePath?: string;
+}
+
+function firstParagraph(content: string): string | undefined {
+  const afterTitle = content.split(/^#\s+.+$/m)[1] ?? content;
+  for (const block of afterTitle.split(/\n\s*\n/)) {
+    const text = block.trim();
+    if (!text || /^(#|\||-|\*\s|\d+\.|>|\[|```|---)/.test(text)) continue;
+    const plain = text
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/[*_`]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (plain.length < 40) continue;
+    return plain.length > 160 ? plain.slice(0, 157).replace(/\s+\S*$/, "") + "..." : plain;
+  }
+  return undefined;
 }
 
 async function mdToHtml(content: string): Promise<string> {
@@ -60,7 +80,12 @@ export async function getTopicPage(
   const contentHtml = await mdToHtml(content);
   const titleMatch = content.match(/^#\s+(.+)$/m);
   const title = titleMatch ? titleMatch[1].trim() : topicSlug;
-  return { title, contentHtml };
+  return {
+    title,
+    contentHtml,
+    description: firstParagraph(content),
+    sourcePath: path.join("content", section.dir, `${topicSlug}.md`),
+  };
 }
 
 export function getSectionTopics(sectionSlug: string): { slug: string; title: string }[] {
